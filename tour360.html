@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tour Virtual 360° - Galpão (Pontos Informativos)</title>
+  <title>Tour Virtual 360° - Galpão (4 Pontos)</title>
   
   <!-- Biblioteca Pannellum -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
@@ -267,9 +267,9 @@
   <div id="modalBackdrop" class="modal-backdrop" onclick="fecharModalAoClicarFora(event)">
     <div class="modal-card">
       <button class="btn-fechar-modal" onclick="fecharModal()" aria-label="Fechar">×</button>
-      <span id="modalTag" class="modal-tag">Informação</span>
-      <h2 id="modalTitulo" class="modal-titulo">Título do Ponto</h2>
-      <p id="modalDescricao" class="modal-descricao">Descrição detalhada do ponto.</p>
+      <span id="modalTag" class="modal-tag">Categoria</span>
+      <h2 id="modalTitulo" class="modal-titulo">Título</h2>
+      <p id="modalDescricao" class="modal-descricao">Descrição</p>
       <div id="modalDetalhes" class="modal-detalhes"></div>
     </div>
   </div>
@@ -295,7 +295,7 @@
     }
 
     function abrirInformacaoPonto(evt, info) {
-      document.getElementById("modalTag").innerText = info.categoria || "Ponto de Interesse";
+      document.getElementById("modalTag").innerText = info.categoria;
       document.getElementById("modalTitulo").innerText = info.titulo;
       document.getElementById("modalDescricao").innerText = info.descricao;
 
@@ -336,19 +336,36 @@
           "panorama": "ponto1.jpg",
           "hotSpots": [
             {
-              "pitch": -2,
-              "yaw": 25,
+              "pitch": 0,
+              "yaw": -45,
               "cssClass": "hotspot-info",
               "createTooltipFunc": criarIconeInfo,
-              "createTooltipArgs": { "titulo": "TITULO" },
+              "createTooltipArgs": { "titulo": "Título" },
               "clickHandlerFunc": abrirInformacaoPonto,
               "clickHandlerArgs": {
-                "categoria": "categoria",
-                "titulo": "titulo 2",
-                "descricao": "Descritivo a definir.",
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
                 "detalhes": [
-                  { "rotulo": "Tensão", "valor": "220V / 380V Trifásico" },
-                  { "rotulo": "Status", "valor": "Operacional" }
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
+                ]
+              }
+            },
+            {
+              "pitch": 0,
+              "yaw": 45,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Título" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
+                "detalhes": [
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
                 ]
               }
             }
@@ -360,19 +377,36 @@
           "panorama": "ponto2.jpg",
           "hotSpots": [
             {
-              "pitch": 4,
-              "yaw": -50,
+              "pitch": 0,
+              "yaw": -45,
               "cssClass": "hotspot-info",
               "createTooltipFunc": criarIconeInfo,
-              "createTooltipArgs": { "titulo": "TITULO" },
+              "createTooltipArgs": { "titulo": "Título" },
               "clickHandlerFunc": abrirInformacaoPonto,
               "clickHandlerArgs": {
                 "categoria": "Categoria",
-                "titulo": "Titulo 2",
-                "descricao": "Descritivo a definir.",
+                "titulo": "Título",
+                "descricao": "Descrição",
                 "detalhes": [
-                  { "rotulo": "Acesso", "valor": "1,50, menores de 1,20 somente acompanahdo" },
-                  { "rotulo": "Observação", "valor": "Sem Observações" }
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
+                ]
+              }
+            },
+            {
+              "pitch": 0,
+              "yaw": 45,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Título" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
+                "detalhes": [
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
                 ]
               }
             }
@@ -385,17 +419,35 @@
           "hotSpots": [
             {
               "pitch": 0,
-              "yaw": 80,
+              "yaw": -45,
               "cssClass": "hotspot-info",
               "createTooltipFunc": criarIconeInfo,
-              "createTooltipArgs": { "titulo": "TITULO" },
+              "createTooltipArgs": { "titulo": "Título" },
               "clickHandlerFunc": abrirInformacaoPonto,
               "clickHandlerArgs": {
-                "categoria": "categoria",
-                "titulo": "titulo 2",
-                "descricao": "Descritivo a definir.",
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
                 "detalhes": [
-                  { "rotulo": "Setor", "valor": "Corredor B" }
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
+                ]
+              }
+            },
+            {
+              "pitch": 0,
+              "yaw": 45,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Título" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
+                "detalhes": [
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
                 ]
               }
             }
@@ -407,18 +459,36 @@
           "panorama": "ponto4.jpg",
           "hotSpots": [
             {
-              "pitch": -6,
-              "yaw": 120,
+              "pitch": 0,
+              "yaw": -45,
               "cssClass": "hotspot-info",
               "createTooltipFunc": criarIconeInfo,
-              "createTooltipArgs": { "titulo": "TITULO" },
+              "createTooltipArgs": { "titulo": "Título" },
               "clickHandlerFunc": abrirInformacaoPonto,
               "clickHandlerArgs": {
-                "categoria": "categoria",
-                "titulo": "titulo 2",
-                "descricao": "Descritivo a definir.",
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
                 "detalhes": [
-                  { "rotulo": "Iluminação", "valor": "Autônoma de emergência ativa" }
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
+                ]
+              }
+            },
+            {
+              "pitch": 0,
+              "yaw": 45,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Título" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Categoria",
+                "titulo": "Título",
+                "descricao": "Descrição",
+                "detalhes": [
+                  { "rotulo": "Informação", "valor": "Informação" },
+                  { "rotulo": "Observações", "valor": "Sem observações" }
                 ]
               }
             }
@@ -447,8 +517,6 @@
       viewer.loadScene(listaCenas[novoIndice]);
     }
 
-    // DICA DE CALIBRAÇÃO: Abra o Console do navegador (F12) e clique na imagem 360°
-    // para descobrir os valores exatos de "pitch" e "yaw".
     viewer.on('mousedown', function(event) {
       const coords = viewer.mouseEventToCoords(event);
       console.log(`Cena atual: ${viewer.getScene()} | "pitch": ${coords[0].toFixed(1)}, "yaw": ${coords[1].toFixed(1)}`);
