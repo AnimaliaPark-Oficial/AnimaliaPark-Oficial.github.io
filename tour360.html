@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tour Virtual 360° - Galpão (4 Pontos)</title>
+  <title>Tour Virtual 360° - Galpão (Pontos Informativos)</title>
   
   <!-- Biblioteca Pannellum -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
@@ -55,7 +55,7 @@
       background: rgba(30, 41, 59, 0.95);
     }
 
-    /* Painel de Navegação Flutuante Inferior para Múltiplos Pontos */
+    /* Painel de Navegação Flutuante Inferior */
     .painel-navegacao {
       position: absolute;
       bottom: 30px;
@@ -99,49 +99,42 @@
       font-weight: 500;
     }
 
-    /* --- ESTILO DO ÍCONE CLICÁVEL (HOTSPOT) NO 360° --- */
-    .hotspot-navegacao {
-      width: 44px;
-      height: 44px;
-      background: rgba(59, 130, 246, 0.9);
+    /* --- ESTILO DO ÍCONE INFORMATIVO (HOTSPOT) NO 360° --- */
+    .hotspot-info {
+      width: 40px;
+      height: 40px;
+      background: #f59e0b;
+      color: #0f172a;
       border: 3px solid #ffffff;
       border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 6px 16px rgba(0, 0, 0, 0.5);
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 6px 16px rgba(0, 0, 0, 0.5);
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    /* Seta / Ícone interno em SVG */
-    .hotspot-navegacao::before {
-      content: "";
-      width: 20px;
-      height: 20px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 15l7-7 7 7'/%3E%3C/svg%3E");
-      background-size: contain;
-      background-repeat: no-repeat;
+    .hotspot-info:hover {
+      transform: scale(1.15);
+      background: #fbbf24;
     }
 
-    .hotspot-navegacao:hover {
-      transform: scale(1.18);
-      background: #2563eb;
-    }
-
-    /* Balão de texto ao passar o mouse no ícone */
-    .hotspot-navegacao span {
+    /* Balão ao passar o mouse */
+    .hotspot-info span {
       visibility: hidden;
       opacity: 0;
       position: absolute;
-      bottom: 54px;
+      bottom: 50px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.95);
       color: #ffffff;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -149,9 +142,110 @@
       transition: opacity 0.2s ease;
     }
 
-    .hotspot-navegacao:hover span {
+    .hotspot-info:hover span {
       visibility: visible;
       opacity: 1;
+    }
+
+    /* --- CARTÃO / MODAL DE INFORMAÇÕES --- */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.ativo {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      padding: 24px;
+      position: relative;
+      animation: aparecerModal 0.2s ease-out;
+    }
+
+    @keyframes aparecerModal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-titulo {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .modal-descricao {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .modal-detalhes {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .modal-detalhes p + p {
+      margin-top: 6px;
+    }
+
+    .btn-fechar-modal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .btn-fechar-modal:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
   </style>
 </head>
@@ -169,6 +263,17 @@
     <button class="btn-navegacao" onclick="mudarCena(1)">Próximo ➡️</button>
   </div>
 
+  <!-- Cartão Informativo (Abre ao clicar em um ícone no 360°) -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="fecharModalAoClicarFora(event)">
+    <div class="modal-card">
+      <button class="btn-fechar-modal" onclick="fecharModal()" aria-label="Fechar">×</button>
+      <span id="modalTag" class="modal-tag">Informação</span>
+      <h2 id="modalTitulo" class="modal-titulo">Título do Ponto</h2>
+      <p id="modalDescricao" class="modal-descricao">Descrição detalhada do ponto.</p>
+      <div id="modalDetalhes" class="modal-detalhes"></div>
+    </div>
+  </div>
+
   <!-- Container do Panorama -->
   <div id="panorama"></div>
 
@@ -182,11 +287,39 @@
       "ponto4": "📍 Visão 4"
     };
 
-    // Função que injeta o texto do balão dentro do ícone personalizado
-    function criarTooltipHotspot(hotSpotDiv, args) {
-      const span = document.createElement('span');
-      span.innerText = args;
-      hotSpotDiv.appendChild(span);
+    function criarIconeInfo(hotSpotDiv, args) {
+      hotSpotDiv.innerText = "i";
+      const tooltip = document.createElement('span');
+      tooltip.innerText = args.titulo;
+      hotSpotDiv.appendChild(tooltip);
+    }
+
+    function abrirInformacaoPonto(evt, info) {
+      document.getElementById("modalTag").innerText = info.categoria || "Ponto de Interesse";
+      document.getElementById("modalTitulo").innerText = info.titulo;
+      document.getElementById("modalDescricao").innerText = info.descricao;
+
+      const detalhesEl = document.getElementById("modalDetalhes");
+      if (info.detalhes && info.detalhes.length > 0) {
+        detalhesEl.style.display = "block";
+        detalhesEl.innerHTML = info.detalhes
+          .map(item => `<p><strong>${item.rotulo}:</strong> ${item.valor}</p>`)
+          .join("");
+      } else {
+        detalhesEl.style.display = "none";
+      }
+
+      document.getElementById("modalBackdrop").classList.add("ativo");
+    }
+
+    function fecharModal() {
+      document.getElementById("modalBackdrop").classList.remove("ativo");
+    }
+
+    function fecharModalAoClicarFora(event) {
+      if (event.target.id === "modalBackdrop") {
+        fecharModal();
+      }
     }
 
     const viewer = pannellum.viewer('panorama', {
@@ -203,22 +336,21 @@
           "panorama": "ponto1.jpg",
           "hotSpots": [
             {
-              "pitch": -5,
-              "yaw": 15,
-              "type": "scene",
-              "sceneId": "ponto2",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 2"
-            },
-            {
-              "pitch": -4,
-              "yaw": -40,
-              "type": "scene",
-              "sceneId": "ponto3",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 3"
+              "pitch": -2,
+              "yaw": 25,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Quadro Elétrico Principal" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Infraestrutura",
+                "titulo": "Quadro Elétrico Principal",
+                "descricao": "Distribuição trifásica do setor principal do galpão com disjuntores gerais e proteção contra surtos.",
+                "detalhes": [
+                  { "rotulo": "Tensão", "valor": "220V / 380V Trifásico" },
+                  { "rotulo": "Status", "valor": "Operacional" }
+                ]
+              }
             }
           ]
         },
@@ -228,22 +360,21 @@
           "panorama": "ponto2.jpg",
           "hotSpots": [
             {
-              "pitch": -5,
-              "yaw": 170,
-              "type": "scene",
-              "sceneId": "ponto1",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Voltar para Visão 1"
-            },
-            {
-              "pitch": -3,
-              "yaw": 20,
-              "type": "scene",
-              "sceneId": "ponto3",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 3"
+              "pitch": 4,
+              "yaw": -50,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Área de Expedição" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Operação",
+                "titulo": "Área de Expedição",
+                "descricao": "Zona destinada à conferência, embalagem e saída de materiais.",
+                "detalhes": [
+                  { "rotulo": "Acesso", "valor": "Doca principal" },
+                  { "rotulo": "Observação", "valor": "Manter corredor livre" }
+                ]
+              }
             }
           ]
         },
@@ -253,22 +384,20 @@
           "panorama": "ponto3.jpg",
           "hotSpots": [
             {
-              "pitch": -5,
-              "yaw": -160,
-              "type": "scene",
-              "sceneId": "ponto2",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 2"
-            },
-            {
-              "pitch": -4,
-              "yaw": 10,
-              "type": "scene",
-              "sceneId": "ponto4",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 4"
+              "pitch": 0,
+              "yaw": 80,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Estoque de Materiais" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Armazenamento",
+                "titulo": "Estoque de Materiais",
+                "descricao": "Prateleiras organizadas por categoria e código de identificação.",
+                "detalhes": [
+                  { "rotulo": "Setor", "valor": "Corredor B" }
+                ]
+              }
             }
           ]
         },
@@ -278,31 +407,29 @@
           "panorama": "ponto4.jpg",
           "hotSpots": [
             {
-              "pitch": -5,
-              "yaw": 180,
-              "type": "scene",
-              "sceneId": "ponto3",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Voltar para Visão 3"
-            },
-            {
-              "pitch": -4,
-              "yaw": 45,
-              "type": "scene",
-              "sceneId": "ponto1",
-              "cssClass": "hotspot-navegacao",
-              "createTooltipFunc": criarTooltipHotspot,
-              "createTooltipArgs": "Ir para Visão 1"
+              "pitch": -6,
+              "yaw": 120,
+              "cssClass": "hotspot-info",
+              "createTooltipFunc": criarIconeInfo,
+              "createTooltipArgs": { "titulo": "Saída de Emergência" },
+              "clickHandlerFunc": abrirInformacaoPonto,
+              "clickHandlerArgs": {
+                "categoria": "Segurança",
+                "titulo": "Saída de Emergência",
+                "descricao": "Rota sinalizada e desobstruída para evacuação rápida do ambiente.",
+                "detalhes": [
+                  { "rotulo": "Iluminação", "valor": "Autônoma de emergência ativa" }
+                ]
+              }
             }
           ]
         }
       }
     });
 
-    // Atualiza automaticamente o texto "📍 Visão X" sempre que a cena mudar (seja pelo botão ou pelo ícone 360°)
     viewer.on('scenechange', function(novaCenaId) {
       document.getElementById("info-local").innerText = descricoesCenas[novaCenaId];
+      fecharModal();
     });
 
     function mudarCena(direcao) {
@@ -321,7 +448,7 @@
     }
 
     // DICA DE CALIBRAÇÃO: Abra o Console do navegador (F12) e clique na imagem 360°
-    // para descobrir os valores exatos de "pitch" e "yaw" de cada ponto do galpão.
+    // para descobrir os valores exatos de "pitch" e "yaw".
     viewer.on('mousedown', function(event) {
       const coords = viewer.mouseEventToCoords(event);
       console.log(`Cena atual: ${viewer.getScene()} | "pitch": ${coords[0].toFixed(1)}, "yaw": ${coords[1].toFixed(1)}`);
