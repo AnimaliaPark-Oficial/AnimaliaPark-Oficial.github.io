@@ -10,7 +10,6 @@
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
   <style>
-    /* CORRIGIDO: de '-' para '*' */
     * { 
       margin: 0; 
       padding: 0; 
@@ -99,6 +98,61 @@
       font-size: 14px;
       font-weight: 500;
     }
+
+    /* --- ESTILO DO ÍCONE CLICÁVEL (HOTSPOT) NO 360° --- */
+    .hotspot-navegacao {
+      width: 44px;
+      height: 44px;
+      background: rgba(59, 130, 246, 0.9);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 6px 16px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Seta / Ícone interno em SVG */
+    .hotspot-navegacao::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 15l7-7 7 7'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .hotspot-navegacao:hover {
+      transform: scale(1.18);
+      background: #2563eb;
+    }
+
+    /* Balão de texto ao passar o mouse no ícone */
+    .hotspot-navegacao span {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .hotspot-navegacao:hover span {
+      visibility: visible;
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -119,10 +173,8 @@
   <div id="panorama"></div>
 
   <script>
-    // Lista de todas as cenas do tour em ordem
     const listaCenas = ["ponto1", "ponto2", "ponto3", "ponto4"];
     
-    // Descrições amigáveis para aparecer na barra inferior
     const descricoesCenas = {
       "ponto1": "📍 Visão 1",
       "ponto2": "📍 Visão 2",
@@ -130,7 +182,13 @@
       "ponto4": "📍 Visão 4"
     };
 
-    // Inicializa o visualizador 360°
+    // Função que injeta o texto do balão dentro do ícone personalizado
+    function criarTooltipHotspot(hotSpotDiv, args) {
+      const span = document.createElement('span');
+      span.innerText = args;
+      hotSpotDiv.appendChild(span);
+    }
+
     const viewer = pannellum.viewer('panorama', {
       "default": {
         "firstScene": "ponto1",
@@ -138,31 +196,115 @@
         "autoLoad": true,
         "hfov": 100
       },
-"scenes": {
-  "ponto1": {
-    "title": "Ponto 1",
-    "type": "equirectangular",
-    "panorama": "ponto1.jpg"
-  },
-  "ponto2": {
-    "title": "Ponto 2",
-    "type": "equirectangular",
-    "panorama": "ponto2.jpg"
-  },
-  "ponto3": {
-    "title": "Ponto 3",
-    "type": "equirectangular",
-    "panorama": "ponto3.jpg"
-  },
-  "ponto4": {
-    "title": "Ponto 4",
-    "type": "equirectangular",
-    "panorama": "ponto4.jpg"
-  }
-}
+      "scenes": {
+        "ponto1": {
+          "title": "Ponto 1",
+          "type": "equirectangular",
+          "panorama": "ponto1.jpg",
+          "hotSpots": [
+            {
+              "pitch": -5,
+              "yaw": 15,
+              "type": "scene",
+              "sceneId": "ponto2",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 2"
+            },
+            {
+              "pitch": -4,
+              "yaw": -40,
+              "type": "scene",
+              "sceneId": "ponto3",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 3"
+            }
+          ]
+        },
+        "ponto2": {
+          "title": "Ponto 2",
+          "type": "equirectangular",
+          "panorama": "ponto2.jpg",
+          "hotSpots": [
+            {
+              "pitch": -5,
+              "yaw": 170,
+              "type": "scene",
+              "sceneId": "ponto1",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Voltar para Visão 1"
+            },
+            {
+              "pitch": -3,
+              "yaw": 20,
+              "type": "scene",
+              "sceneId": "ponto3",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 3"
+            }
+          ]
+        },
+        "ponto3": {
+          "title": "Ponto 3",
+          "type": "equirectangular",
+          "panorama": "ponto3.jpg",
+          "hotSpots": [
+            {
+              "pitch": -5,
+              "yaw": -160,
+              "type": "scene",
+              "sceneId": "ponto2",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 2"
+            },
+            {
+              "pitch": -4,
+              "yaw": 10,
+              "type": "scene",
+              "sceneId": "ponto4",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 4"
+            }
+          ]
+        },
+        "ponto4": {
+          "title": "Ponto 4",
+          "type": "equirectangular",
+          "panorama": "ponto4.jpg",
+          "hotSpots": [
+            {
+              "pitch": -5,
+              "yaw": 180,
+              "type": "scene",
+              "sceneId": "ponto3",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Voltar para Visão 3"
+            },
+            {
+              "pitch": -4,
+              "yaw": 45,
+              "type": "scene",
+              "sceneId": "ponto1",
+              "cssClass": "hotspot-navegacao",
+              "createTooltipFunc": criarTooltipHotspot,
+              "createTooltipArgs": "Ir para Visão 1"
+            }
+          ]
+        }
+      }
     });
 
-    // Função inteligente que calcula a próxima cena ou a anterior na lista
+    // Atualiza automaticamente o texto "📍 Visão X" sempre que a cena mudar (seja pelo botão ou pelo ícone 360°)
+    viewer.on('scenechange', function(novaCenaId) {
+      document.getElementById("info-local").innerText = descricoesCenas[novaCenaId];
+    });
+
     function mudarCena(direcao) {
       const cenaAtual = viewer.getScene();
       let indiceAtual = listaCenas.indexOf(cenaAtual);
@@ -175,11 +317,15 @@
         novoIndice = listaCenas.length - 1;
       }
 
-      const proximaCena = listaCenas[novoIndice];
-      
-      viewer.loadScene(proximaCena);
-      document.getElementById("info-local").innerText = descricoesCenas[proximaCena];
+      viewer.loadScene(listaCenas[novoIndice]);
     }
+
+    // DICA DE CALIBRAÇÃO: Abra o Console do navegador (F12) e clique na imagem 360°
+    // para descobrir os valores exatos de "pitch" e "yaw" de cada ponto do galpão.
+    viewer.on('mousedown', function(event) {
+      const coords = viewer.mouseEventToCoords(event);
+      console.log(`Cena atual: ${viewer.getScene()} | "pitch": ${coords[0].toFixed(1)}, "yaw": ${coords[1].toFixed(1)}`);
+    });
   </script>
 
 </body>
